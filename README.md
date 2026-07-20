@@ -44,10 +44,10 @@ Whether it's a star, a professional connection, or a coffee, every gesture helps
 ```mermaid
 flowchart LR
  org["Azure DevOps Organization<br/>(provider: org URL + auth)"]
- wip["tf-mod-azuredevops-workitem-process<br/>(this module)"]
- project["tf-mod-azuredevops-project"]
- boards["tf-mod-azuredevops-boards"]
- workitem["tf-mod-azuredevops-workitem"]
+ wip["terraform-azuredevops-workitem-process<br/>(this module)"]
+ project["terraform-azuredevops-project"]
+ boards["terraform-azuredevops-boards"]
+ workitem["terraform-azuredevops-workitem"]
 
  org -->|collection-level auth| wip
  wip -.->|process_id assigned at project create| project
@@ -58,7 +58,7 @@ flowchart LR
  style org fill:#0078D4,color:#fff
 ```
 
-Unlike most of the suite, this module is **organization-scoped** — it consumes **no `project_id`**. It is configured directly against the organization (org URL + auth) and emits a **`process_id`** that `tf-mod-azuredevops-project` consumes when a project is created or re-assigned to the process. Downstream, `tf-mod-azuredevops-boards` and `tf-mod-azuredevops-workitem` operate on projects that use the process.
+Unlike most of the suite, this module is **organization-scoped** — it consumes **no `project_id`**. It is configured directly against the organization (org URL + auth) and emits a **`process_id`** that `terraform-azuredevops-project` consumes when a project is created or re-assigned to the process. Downstream, `terraform-azuredevops-boards` and `terraform-azuredevops-workitem` operate on projects that use the process.
 
 ---
 
@@ -169,7 +169,7 @@ Process customization is gated by **collection-level (organization) security**, 
 ## 📁 Module Structure
 
 ```
-tf-mod-azuredevops-workitem-process/
+terraform-azuredevops-workitem-process/
 ├── providers.tf # terraform + azuredevops provider pin (no provider {} block)
 ├── variables.tf # typed inputs: name, parent_process_type_id, 13 collection maps, timeouts
 ├── main.tf # azuredevops_workitemtrackingprocess_process.this + 14 for_each children
@@ -184,7 +184,7 @@ tf-mod-azuredevops-workitem-process/
 
 ```hcl
 module "agile_plus" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-workitem-process?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-workitem-process?ref=v1.0.0"
 
   name                   = "Agile+"
   parent_process_type_id = "adcc42ab-9882-485e-a3ed-7678f01f66bc" # system Agile
@@ -201,7 +201,7 @@ module "agile_plus" {
 }
 ```
 
-> ℹ️ This module takes **no `project_id`** — it is organization-scoped. Assign the resulting `process_id` to a project via `tf-mod-azuredevops-project`.
+> ℹ️ This module takes **no `project_id`** — it is organization-scoped. Assign the resulting `process_id` to a project via `terraform-azuredevops-project`.
 
 ---
 
@@ -213,14 +213,14 @@ module "agile_plus" {
 |---|---|---|
 | _(none)_ | — | **Organization-scoped** — configured via the provider (org URL + auth). No `project_id`. |
 | `parent_process_type_id` | `string` | A **system process** ID (Basic / Agile / Scrum / CMMI). Look up with the `azuredevops_workitemtrackingprocess_processes` data source. |
-| `permissions[*].principal` | `string` | `tf-mod-azuredevops-group` (group descriptor) |
+| `permissions[*].principal` | `string` | `terraform-azuredevops-group` (group descriptor) |
 
 ### Emits
 
 | Output | Description | Consumed by |
 |---|---|---|
 | `id` | Primary resource ID (`azuredevops_workitemtrackingprocess_process`) | downstream references |
-| `process_id` | Resource-specific ID for cross-module wiring | `tf-mod-azuredevops-project` (process assignment) |
+| `process_id` | Resource-specific ID for cross-module wiring | `terraform-azuredevops-project` (process assignment) |
 | `name` | Process name | logging / audit |
 | `reference_name` | Process reference name (server-assigned when unset) | scripts / data-source lookups |
 | `customization_type` | Process customization type (e.g. inherited) | audit |
@@ -244,7 +244,7 @@ module "agile_plus" {
 
 ```hcl
 module "process" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-workitem-process?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-workitem-process?ref=v1.0.0"
 
   name                   = "Agile"
   parent_process_type_id = "adcc42ab-9882-485e-a3ed-7678f01f66bc" # system Agile
@@ -257,7 +257,7 @@ module "process" {
 
 ```hcl
 module "process" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-workitem-process?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-workitem-process?ref=v1.0.0"
 
   name                   = "Scrum+"
   parent_process_type_id = "6b724908-ef14-45cf-84f8-768b5384da45" # system Scrum
@@ -279,7 +279,7 @@ module "process" {
 
 ```hcl
 module "process" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-workitem-process?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-workitem-process?ref=v1.0.0"
 
   name                   = "Agile"
   parent_process_type_id = "adcc42ab-9882-485e-a3ed-7678f01f66bc"
@@ -311,7 +311,7 @@ module "process" {
 
 ```hcl
 module "process" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-workitem-process?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-workitem-process?ref=v1.0.0"
 
   name                   = "Agile"
   parent_process_type_id = "adcc42ab-9882-485e-a3ed-7678f01f66bc"
@@ -346,7 +346,7 @@ module "process" {
 
 ```hcl
 module "process" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-workitem-process?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-workitem-process?ref=v1.0.0"
 
   name                   = "Agile"
   parent_process_type_id = "adcc42ab-9882-485e-a3ed-7678f01f66bc"
@@ -369,7 +369,7 @@ module "process" {
 
 ```hcl
 module "process" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-workitem-process?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-workitem-process?ref=v1.0.0"
 
   name                   = "Agile"
   parent_process_type_id = "adcc42ab-9882-485e-a3ed-7678f01f66bc"
@@ -393,7 +393,7 @@ module "process" {
 
 ```hcl
 module "process" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-workitem-process?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-workitem-process?ref=v1.0.0"
 
   name                   = "Agile"
   parent_process_type_id = "adcc42ab-9882-485e-a3ed-7678f01f66bc"
@@ -414,7 +414,7 @@ module "process" {
 
 ```hcl
 module "process" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-workitem-process?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-workitem-process?ref=v1.0.0"
 
   name                   = "Agile"
   parent_process_type_id = "adcc42ab-9882-485e-a3ed-7678f01f66bc"
@@ -442,7 +442,7 @@ module "process" {
 
 ```hcl
 module "process" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-workitem-process?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-workitem-process?ref=v1.0.0"
 
   name                   = "Agile"
   parent_process_type_id = "adcc42ab-9882-485e-a3ed-7678f01f66bc"
@@ -479,7 +479,7 @@ module "process" {
 
 ```hcl
 module "process" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-workitem-process?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-workitem-process?ref=v1.0.0"
 
   name                   = "Agile"
   parent_process_type_id = "adcc42ab-9882-485e-a3ed-7678f01f66bc"
@@ -500,7 +500,7 @@ module "process" {
 
 ```hcl
 module "process" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-workitem-process?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-workitem-process?ref=v1.0.0"
 
   name                   = "Agile"
   parent_process_type_id = "adcc42ab-9882-485e-a3ed-7678f01f66bc"
@@ -530,7 +530,7 @@ data "azuredevops_group" "process_admins" {
 }
 
 module "process" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-workitem-process?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-workitem-process?ref=v1.0.0"
 
   name                   = "Agile"
   parent_process_type_id = "adcc42ab-9882-485e-a3ed-7678f01f66bc"
@@ -555,7 +555,7 @@ module "process" {
 
 ```hcl
 module "process" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-workitem-process?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-workitem-process?ref=v1.0.0"
 
   name                   = "Agile"
   parent_process_type_id = "adcc42ab-9882-485e-a3ed-7678f01f66bc"
@@ -584,7 +584,7 @@ locals {
 }
 
 module "process" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-workitem-process?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-workitem-process?ref=v1.0.0"
 
   name                   = "Agile"
   parent_process_type_id = local.agile
@@ -609,7 +609,7 @@ locals {
 
 # 2) The inherited process: picklist + field + WIT + state + rule + layout + permissions
 module "process" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-workitem-process?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-workitem-process?ref=v1.0.0"
 
   name                   = "Agile+"
   parent_process_type_id = local.agile_id
@@ -670,7 +670,7 @@ module "process" {
 
 # 3) A project created on the customized process
 module "project" {
-  source     = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-project?ref=v1.0.0"
+  source     = "git::https://github.com/microsoftexpert/terraform-azuredevops-project?ref=v1.0.0"
   name       = "Payments"
   process_id = module.process.process_id # cross-module wire-in
 }
@@ -824,7 +824,7 @@ timeouts = object({ # applied to the keystone process only
 ## 🚀 Runbook
 
 ```powershell
-cd C:\GitHubCode\newazuredevopsmodules\tf-mod-azuredevops-workitem-process
+cd C:\GitHubCode\newazuredevopsmodules\terraform-azuredevops-workitem-process
 terraform init -backend=false
 terraform validate
 terraform fmt -check

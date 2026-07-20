@@ -1,4 +1,4 @@
-# SCOPE — `tf-mod-azuredevops-workitem-process`
+# SCOPE — `terraform-azuredevops-workitem-process`
 
 > **Module type:** `composite`  ·  **Provider:** `microsoft/azuredevops` (`>= 1.0, < 2.0`)  ·  **Scope:** organization-scoped
 
@@ -65,7 +65,7 @@ scope alone is insufficient; the identity must also hold the collection permissi
 | Output | Description | Consumed by |
 |---|---|---|
 | `id` | Primary resource ID (`azuredevops_workitemtrackingprocess_process`) | downstream module references |
-| `process_id` | Resource-specific ID for cross-module wiring | tf-mod-azuredevops-project (work_item_template / process) |
+| `process_id` | Resource-specific ID for cross-module wiring | terraform-azuredevops-project (work_item_template / process) |
 | `name` | Resource name | logging / audit |
 | `reference_name` | Process reference name (server-assigned when unset) | scripts / data-source lookups |
 | `customization_type` | Process customization type (e.g. inherited) | audit |
